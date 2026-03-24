@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Palavras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="tela-inicio">
+    <h1>JOGO DA PALAVRA</h1>
+    <p class="subtitulo">Tente adivinhar as palavras abaixo:</p>
+    
+    <input type="text" id="nomeJogador" placeholder="Digite seu nome..." class="inputNome">
+    <br><br>
+
+    <div class="dicas-lista">
+        <div class="item-dica">Dica 1: Biologia Marinha</div>
+        <div class="item-dica">Dica 2: Geografia</div>
+        <div class="item-dica">Dica 3: Natureza</div>
+        <div class="item-dica">Dica 4: Exploração</div>
+        <div class="item-dica">Dica 5: Mitologia</div>
+    </div>
+
+    <button class="botaoBonito" onclick="comecarJogo()">Começar Jogo</button>
+</div>
+
+<div class="container" id="tela-pontuacao" style="display: none;">
+    <h1>RESULTADO</h1>
+    <p id="mensagemFinal" class="subtitulo"></p>
+    <div class="placar">
+        <span id="pontos">0</span> / 5 Acertos
+    </div>
+    <br>
+    <button class="botaoBonito" onclick="location.reload()">Jogar Novamente</button>
+</div>
+
+<script>
+    function comecarJogo() {
+        const nome = document.getElementById('nomeJogador').value;
+        
+        if (!nome) {
+            alert("Por favor, digite seu nome antes de começar!");
+            return;
+        }
+
+        const palavras = ["Baleia", "Corais", "Polvo", "Submarino", "Sereia"];
+        const dicas = [
+            "O maior mamífero do mundo",
+            "Estruturas coloridas formadas por pequenos pólipos",
+            "Animal de oito braços que solta tinta para fugir",
+            "Veículo usado para descer às profundezas abissais",
+            "Criatura lendária com corpo de mulher e cauda de peixe"
+        ];
+
+        let pontuacao = 0;
+
+        for (let i = 0; i < palavras.length; i++) {
+            let tentativa = 1;
+            let acertou = false; 
+            const respostaCorreta = palavras[i];
+            const dicaAtual = dicas[i];
+
+            while (tentativa <= 3 && !acertou) {
+                let chute = prompt(
+                    "Jogador: " + nome + "\n" +
+                    "Dica: " + dicaAtual + "\n" +
+                    "Tentativa " + tentativa + " de 3."
+                );
+
+                if (chute && chute.trim().toLowerCase() === respostaCorreta.toLowerCase()) {
+                    alert("Correto " );
+                    acertou = true;
+                    pontuacao++;
+                } else {
+                    if (tentativa < 3) {
+                        alert("Errado! Tente de novo.");
+                    } else {
+                        alert("Acabaram as chances");
+                    }
+                }
+                tentativa++;
+            }
+        }
+
+        // COMANDO PARA MOSTRAR A PONTUACAO
+        document.getElementById('tela-inicio').style.setProperty('display', 'none', 'important');
+        document.getElementById('tela-pontuacao').style.setProperty('display', 'block', 'important');
+        document.getElementById('mensagemFinal').innerText = "Parabéns, " + nome + "! Você concluiu o desafio.";
+        document.getElementById('pontos').innerText = pontuacao;
+    }
+</script>
+
+</body>
+</html>
